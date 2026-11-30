@@ -1,0 +1,80 @@
+[
+  {
+    "url": "http://localhost:4173/",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/claude/jungle/lighthouse/reports/desktop/-2026_11_30_18_06_42-report.html",
+    "jsonPath": "/home/claude/jungle/lighthouse/reports/desktop/-2026_11_30_18_06_42-report.json",
+    "summary": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:4173/",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/claude/jungle/lighthouse/reports/desktop/-2026_11_30_18_07_08-report.html",
+    "jsonPath": "/home/claude/jungle/lighthouse/reports/desktop/-2026_11_30_18_07_08-report.json",
+    "summary": {
+      "performance": 0.94,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:4173/nft/nft-001",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/claude/jungle/lighthouse/reports/desktop/nft_nft_001-2026_11_30_18_07_34-report.html",
+    "jsonPath": "/home/claude/jungle/lighthouse/reports/desktop/nft_nft_001-2026_11_30_18_07_34-report.json",
+    "summary": {
+      "performance": 0.99,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:4173/nft/nft-001",
+    "isRepresentativeRun": false,
+    "htmlPath": "/home/claude/jungle/lighthouse/reports/desktop/nft_nft_001-2026_11_30_18_07_47-report.html",
+    "jsonPath": "/home/claude/jungle/lighthouse/reports/desktop/nft_nft_001-2026_11_30_18_07_47-report.json",
+    "summary": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:4173/",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/claude/jungle/lighthouse/reports/desktop/-2026_11_30_18_06_55-report.html",
+    "jsonPath": "/home/claude/jungle/lighthouse/reports/desktop/-2026_11_30_18_06_55-report.json",
+    "summary": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1,
+      "agentic-browsing": 0.5
+    }
+  },
+  {
+    "url": "http://localhost:4173/nft/nft-001",
+    "isRepresentativeRun": true,
+    "htmlPath": "/home/claude/jungle/lighthouse/reports/desktop/nft_nft_001-2026_11_30_18_07_21-report.html",
+    "jsonPath": "/home/claude/jungle/lighthouse/reports/desktop/nft_nft_001-2026_11_30_18_07_21-report.json",
+    "summary": {
+      "performance": 0.98,
+      "accessibility": 1,
+      "best-practices": 1,
+      "seo": 1,
+      "agentic-browsing": 0.5
+    }
+  }
+]

@@ -1,0 +1,29 @@
+# Dependências e builds
+node_modules
+dist
+dist-ssr
+*.local
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Lighthouse (relatórios temporários; os oficiais ficam em lighthouse/reports)
+.lighthouseci/
+
+# Sincronização / editor / SO
+.sync/
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
+*.log
+
+# Cache do gerador de rotas
+.tanstack/
+
+# Arquivos de design exportados do Figma (referência local, não versionar)
+design/

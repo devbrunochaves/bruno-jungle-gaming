@@ -1,0 +1,179 @@
+@import 'tailwindcss';
+@import '@fontsource/roboto-mono/400.css';
+@import '@fontsource/roboto-mono/500.css';
+@import '@fontsource/roboto-mono/700.css';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens — extraídos das variáveis do Figma (Frontend Challenge).
+ * Nomes do Figma → tokens semânticos usados pelo Tailwind e pelos componentes shadcn/ui.
+ */
+:root {
+  --ink: #140d0a; /* color/ink — fundo da página */
+  --surface-card: #241612; /* color/surface-card */
+  --surface-dark: #38220f; /* color/surface-dark */
+  --border-color: #3f2319; /* color/border */
+  --border-soft: #55321f; /* color/border-soft */
+  --primary-color: #d28a4c; /* color/primary */
+  --accent-color: #e89b55; /* color/text-accent */
+  --secondary-color: #b39463; /* color/secondary */
+  --text-primary: #f7f3ec; /* color/text-primary */
+  --foreground-color: #f5f1eb; /* color/foreground */
+  --text-secondary: #cfb28c; /* color/text-secondary */
+  --elevated: #fbfbfb; /* color/background-elevated */
+  --danger: #ff8a7a;
+  --success: #8fd19e;
+
+  --radius: 0.5rem;
+}
+
+@theme inline {
+  --font-sans: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --font-mono: 'Roboto Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-ink: var(--ink);
+  --color-card: var(--surface-card);
+  --color-card-foreground: var(--foreground-color);
+  --color-surface-dark: var(--surface-dark);
+  --color-border: var(--border-color);
+  --color-border-soft: var(--border-soft);
+  --color-primary: var(--primary-color);
+  --color-primary-foreground: var(--ink);
+  --color-accent: var(--accent-color);
+  --color-accent-foreground: var(--ink);
+  --color-secondary: var(--secondary-color);
+  --color-secondary-foreground: var(--ink);
+  --color-foreground: var(--foreground-color);
+  --color-text: var(--text-primary);
+  --color-muted: var(--surface-dark);
+  --color-muted-foreground: var(--text-secondary);
+  --color-background: var(--ink);
+  --color-popover: var(--surface-card);
+  --color-popover-foreground: var(--foreground-color);
+  --color-input: var(--border-soft);
+  --color-ring: var(--accent-color);
+  --color-elevated: var(--elevated);
+  --color-destructive: var(--danger);
+  --color-success: var(--success);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Escala tipográfica do Figma */
+  --text-tiny: 10px;
+  --text-caption: 12px;
+  --text-body: 14px;
+  --text-body-lg: 16px;
+  --text-heading: 24px;
+  --text-display: 43px;
+
+  --animate-shimmer: shimmer 1.6s linear infinite;
+
+  @keyframes shimmer {
+    from {
+      background-position: -400px 0;
+    }
+    to {
+      background-position: 400px 0;
+    }
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/60;
+  }
+  html {
+    color-scheme: dark;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ink font-sans text-foreground antialiased;
+    font-size: 14px;
+    overflow-x: hidden;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+@utility skeleton-shimmer {
+  background-color: var(--surface-dark);
+  background-image: linear-gradient(
+    90deg,
+    rgb(255 255 255 / 0) 0,
+    rgb(255 255 255 / 0.06) 40%,
+    rgb(255 255 255 / 0.1) 50%,
+    rgb(255 255 255 / 0.06) 60%,
+    rgb(255 255 255 / 0) 100%
+  );
+  background-size: 800px 100%;
+  background-repeat: no-repeat;
+  animation: var(--animate-shimmer);
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    background-image: none;
+  }
+}
+
+@utility container-page {
+  width: 100%;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding-inline: 16px;
+
+  @media (min-width: 768px) {
+    padding-inline: 24px;
+  }
+  @media (min-width: 1248px) {
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Slider duplo de preço: só os "thumbs" recebem eventos. */
+.range-thumb::-webkit-slider-thumb {
+  pointer-events: auto;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: var(--primary-color);
+  border: 2px solid var(--ink);
+  cursor: grab;
+}
+.range-thumb::-moz-range-thumb {
+  pointer-events: auto;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--primary-color);
+  border: 2px solid var(--ink);
+  cursor: grab;
+}
+.range-thumb:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--accent-color);
+  outline-offset: 2px;
+}
+.range-thumb:focus-visible {
+  outline: none;
+}
