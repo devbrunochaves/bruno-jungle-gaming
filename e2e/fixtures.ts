@@ -85,6 +85,7 @@ export async function loginAs(page: Page, user: keyof typeof USERS) {
   )
   await page.reload()
   await expect(page.getByTestId('realtime-state')).toHaveAttribute('data-state', 'connected')
+  await expect(page.getByTestId('realtime-state')).toHaveAttribute('data-session', 'authenticated')
 }
 
 export async function loginViaUi(page: Page, user: keyof typeof USERS) {

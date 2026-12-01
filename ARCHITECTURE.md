@@ -94,11 +94,12 @@ Envelope comum (`RealtimeEventBase`):
 **Regras de aplicação** (`src/features/realtime/apply.ts`):
 
 - **Duplicatas:** cada `event.id` é aplicado uma única vez (registro limitado aos últimos 500).
-- **Ordem:** só aplica se `event.version > versão conhecida`. A versão conhecida vem do REST (`observeVersion` nas consultas) ou de eventos anteriores, então um evento antigo nunca regride um estado mais novo.
+- **Ordem:** o evento é descartado como `stale` se a versão não for maior que a do último *evento* do mesmo recurso. Respostas REST não alimentam esse registro: lista, detalhe e pedido são caches diferentes do mesmo recurso, e "a lista já veio na v2" não quer dizer que o detalhe esteja na v2 (foi exatamente esse o bug de corrida encontrado nos testes: a lista voltava do REST entre o update no servidor e a chegada do evento, o evento era descartado e o detalhe ficava com o preço antigo).
+- **Sem regressão em cada cache:** o patch do evento só entra se `old.version < event.version`, e as queries de detalhe, lista e pedido usam `structuralSharing` com `keepNewer`, de modo que uma resposta REST que saiu antes de um evento e chegou depois dele nunca volta o recurso para uma versão mais antiga.
 - **Isolamento:** o servidor só entrega eventos privados ao socket do dono. No cliente há uma segunda barreira: eventos com `userId` diferente do usuário atual são descartados.
 - **Ciclo de vida:** existe uma conexão por sessão. No logout ou na troca de usuário, `removeAllListeners()` + `disconnect()` encerram a conexão antiga antes de abrir a nova (com o novo token).
 
-**Reconciliação após reconexão:** no evento `connect` seguinte a uma queda, o cliente invalida `nfts`, `cart`, `quote` e os pedidos do usuário, e o REST passa a ser a fonte da verdade. Pedidos pendentes também são consultados por polling (4 s) enquanto não ficam terminais, como fallback caso um evento se perca.
+**Reconciliação na conexão e após reconexão:** em todo `connect` (inclusive o primeiro, para cobrir eventos emitidos entre o carregamento via REST e o handshake), o cliente invalida `nfts`, `cart`, `quote` e os pedidos do usuário, e o REST passa a ser a fonte da verdade. Pedidos pendentes também são consultados por polling (4 s) enquanto não ficam terminais, como fallback caso um evento se perca.
 
 **Transporte nos mocks e limitações:**
 

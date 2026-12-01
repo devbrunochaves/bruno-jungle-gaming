@@ -65,10 +65,11 @@ export function RealtimeProvider({ children }: { children: ReactNode }) {
 
       s.on('connect', () => {
         setState('connected')
-        if (connectedBefore) {
-          reconcile()
-          if (disconnectedNotice) ctxRef.current.announce('Conexão em tempo real restabelecida.')
-        }
+        // Também na primeira conexão: um evento emitido entre o carregamento via REST
+        // e o handshake do socket não teria chegado. As respostas mais antigas que um
+        // evento já aplicado são descartadas pela checagem de versão das queries.
+        reconcile()
+        if (connectedBefore && disconnectedNotice) ctxRef.current.announce('Conexão em tempo real restabelecida.')
         connectedBefore = true
         disconnectedNotice = false
       })

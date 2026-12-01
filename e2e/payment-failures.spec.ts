@@ -43,13 +43,14 @@ test.describe('Falhas no pagamento', () => {
 
   test('refresh com pedido pendente retoma sem criar outra compra', async ({ page, mock }) => {
     await openApp(page)
-    await mock.config({ latency: { min: 0, max: 0 }, paymentDelayMs: 4000 })
+    // 8 s de pagamento: folga para o reload terminar antes da confirmação mesmo em máquina lenta
+    await mock.config({ latency: { min: 0, max: 0 }, paymentDelayMs: 8000 })
     await prepareCheckout(page)
     await page.getByTestId('confirm-purchase').click()
     await expect(page.getByTestId('order-pending')).toBeVisible()
     await page.reload()
     await expect(page.getByTestId('order-pending')).toBeVisible()
-    await expect(page.getByTestId('receipt')).toBeVisible({ timeout: 15000 })
+    await expect(page.getByTestId('receipt')).toBeVisible({ timeout: 20000 })
     expect((await mock.state()).orders).toBe(1)
   })
 

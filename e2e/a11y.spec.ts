@@ -57,7 +57,7 @@ test.describe('Acessibilidade', () => {
   })
 
   test('sem violações críticas de acessibilidade (axe) nas telas principais', async ({ page, mock }) => {
-    test.setTimeout(120_000)
+    test.setTimeout(240_000) // percorre todas as telas principais com axe; folga para máquinas lentas e CI
     await openApp(page)
     await mock.fast()
     await loginAs(page, 'nova')

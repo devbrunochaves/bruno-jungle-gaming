@@ -8,7 +8,7 @@ import { api } from '@/api/endpoints'
 import { qk } from '@/app/queryKeys'
 import { isApiError } from '@/api/client'
 import { useSession } from '@/features/auth/session'
-import { observeVersion } from '@/features/realtime/versions'
+import { keepNewer } from '@/features/realtime/versions'
 import { NotFound } from '@/components/layout/NotFound'
 import { ErrorState } from '@/components/layout/ErrorState'
 import { Button } from '@/components/ui/button'
@@ -26,11 +26,8 @@ function OrderPage() {
   const { user } = useSession()
   const query = useQuery<Order>({
     queryKey: qk.order(user!.id, orderId),
-    queryFn: async ({ signal }) => {
-      const o = await api.orders.get(orderId, { signal })
-      observeVersion('order', o.id, o.version)
-      return o
-    },
+    queryFn: ({ signal }) => api.orders.get(orderId, { signal }),
+    structuralSharing: (old, next) => keepNewer(old as Order | undefined, next as Order),
     enabled: !!user,
     refetchInterval: (q) => (q.state.data?.status === 'pending' ? 4000 : false),
   })

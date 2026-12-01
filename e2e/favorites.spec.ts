@@ -25,11 +25,13 @@ test.describe('Favoritos', () => {
 
   test('falha na mutation faz rollback otimista e permite nova tentativa', async ({ page, mock }) => {
     await openApp(page, '/nft/nft-001', 'favorites-failure')
-    await mock.config({ latency: { min: 300, max: 300 } })
     await loginAs(page, 'nova')
     const button = page.getByRole('button', { name: /Favorit/ }).filter({ visible: true }).first()
     // Espera a lista de favoritos do usuário carregar (o botão fica aria-busy até lá)
     await expect(button).not.toHaveAttribute('aria-busy', 'true')
+    // Latência alta só na mutation: a janela otimista precisa durar o bastante para ser observada
+    // mesmo em máquinas lentas (com 300 ms o rollback às vezes chegava antes da asserção).
+    await mock.config({ latency: { min: 2000, max: 2000 } })
     await button.click()
     // Atualização otimista imediata…
     await expect(button).toHaveAttribute('aria-pressed', 'true')

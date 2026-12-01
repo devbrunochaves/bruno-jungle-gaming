@@ -5,7 +5,7 @@ import { api } from '@/api/endpoints'
 import { qk } from '@/app/queryKeys'
 import { toApiError, type ApiError } from '@/api/client'
 import { uid } from '@/lib/ids'
-import { observeVersion } from '@/features/realtime/versions'
+import { keepNewer } from '@/features/realtime/versions'
 import { pendingCheckout } from './pending'
 
 const MAX_ATTEMPTS = 3
@@ -26,11 +26,8 @@ export function usePlaceOrder(userId: string, cartScope: string) {
 
   const orderQuery = useQuery<Order>({
     queryKey: qk.order(userId, orderId ?? 'none'),
-    queryFn: async ({ signal }) => {
-      const o = await api.orders.get(orderId!, { signal })
-      observeVersion('order', o.id, o.version)
-      return o
-    },
+    queryFn: ({ signal }) => api.orders.get(orderId!, { signal }),
+    structuralSharing: (old, next) => keepNewer(old as Order | undefined, next as Order),
     enabled: !!orderId,
     // Fallback ao Socket.IO: enquanto pendente, consulta periodicamente.
     refetchInterval: (q) => (q.state.data?.status === 'pending' ? 4000 : false),
@@ -47,7 +44,6 @@ export function usePlaceOrder(userId: string, cartScope: string) {
         for (let i = 0; i < MAX_ATTEMPTS; i++) {
           try {
             const order = await api.orders.create(attempt.body, attempt.idempotencyKey)
-            observeVersion('order', order.id, order.version)
             queryClient.setQueryData(qk.order(userId, order.id), order)
             pendingCheckout.set({ userId, ...attempt, orderId: order.id, createdAt: Date.now() })
             setOrderId(order.id)

@@ -14,7 +14,7 @@ import { useAnnouncer } from '@/components/announcer'
  * o estado anterior é restaurado e o usuário é avisado.
  */
 export function useFavorites() {
-  const { user } = useSession()
+  const { user, status } = useSession()
   const queryClient = useQueryClient()
   const navigate = useNavigate()
   const href = useRouterState({ select: (s) => s.location.href })
@@ -57,9 +57,12 @@ export function useFavorites() {
 
   return {
     ids: query.data?.nftIds ?? [],
-    isLoading: !!user && query.isPending,
+    // Sessão ainda sendo restaurada ou lista do usuário ainda não chegou
+    isLoading: status === 'loading' || (!!user && query.isPending),
     isFavorite: (nftId: string) => ids.has(nftId),
     toggle: (nftId: string, name: string) => {
+      // Com a sessão ainda restaurando, o clique levaria um usuário logado à tela de login
+      if (status === 'loading') return
       if (!user) {
         toast.info('Entre na sua conta para salvar favoritos.')
         navigate({ to: '/login', search: { redirect: href, reason: undefined } })
