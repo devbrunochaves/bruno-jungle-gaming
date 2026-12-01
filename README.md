@@ -135,7 +135,9 @@ npm run test:e2e:report
 
 Cada teste usa um contexto novo e reinicia o banco com `?scenario=`. Latência, atraso do pagamento e eventos são controlados pelos endpoints `/api/__mock/*`; o relógio é congelado nos testes visuais. Traces e screenshots ficam em `test-results/` apenas quando há falha.
 
-> **Baselines visuais** ficam em `e2e/__screenshots__/` separadas por plataforma (`desktop-linux`, `mobile-linux`). Em outro SO, gere as suas com `npm run test:e2e:update` (fontes renderizam diferente entre sistemas).
+> **Baselines visuais** ficam em `e2e/__screenshots__/` separadas por plataforma (`desktop-linux`, `mobile-linux`). A referência é o ambiente do CI (Ubuntu + o Chromium da versão do Playwright travada no `package-lock.json`), porque versão do navegador e fontes do sistema mudam a renderização. Para regenerá-las lá: **Actions → CI → Run workflow → marcar "Regenerar as baselines"**; o job grava as novas imagens num commit e roda a suíte completa em seguida.
+>
+> Em outro sistema (Windows/macOS), rode a suíte sem a regressão visual com `npx playwright test --grep-invert "Regressão visual"` ou gere baselines locais com `npm run test:e2e:update` (sem commitá-las).
 
 ## 6. Lighthouse
 

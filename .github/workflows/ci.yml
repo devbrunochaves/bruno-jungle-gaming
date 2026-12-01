@@ -4,11 +4,19 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
+    inputs:
+      update_snapshots:
+        description: 'Regenerar as baselines da regressão visual neste ambiente e commitá-las'
+        type: boolean
+        default: false
 
 jobs:
   quality:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -19,6 +27,21 @@ jobs:
       - run: npm run typecheck
       - run: npm run lint
       - run: npx playwright install --with-deps chromium
+
+      # As baselines visuais dependem da versão do Chromium e das fontes do sistema,
+      # então a fonte da verdade é este ambiente. Disparo manual: Actions → CI → Run workflow.
+      - name: Regenerar baselines visuais
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.update_snapshots }}
+        run: |
+          npx playwright test e2e/visual.spec.ts --update-snapshots=all
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add e2e/__screenshots__
+          git diff --cached --quiet || git commit -m 'test: baselines visuais geradas no CI'
+          git push
+        env:
+          CI: 'true'
+
       - run: npm run test:e2e
         env:
           CI: 'true'
